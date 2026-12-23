@@ -63,6 +63,18 @@ namespace CRAFT
         [JsonPropertyName("terraTokens")]
         public Int16 TerraTokens { get; set; }
 
+        [JsonPropertyName("allTimeTerraTokens")]
+        public Int16 AllTimeTerraTokens { get; set; }
+
+        [JsonPropertyName("unlockedGroups")]
+        public String UnlockedGroups { get; set; }
+
+        [JsonPropertyName("openedInstanceSeed")]
+        public Int64 OpenedInstanceSeed { get; set; }
+
+        [JsonPropertyName("openedInstanceTimeLeft")]
+        public Int64 OpenedInstanceTimeLeft { get; set; }
+
         public static ChunkTerraToken Dez(String rawChunk)
         {
             ChunkTerraToken ctt = JsonSerializer.Deserialize<ChunkTerraToken>(rawChunk);
@@ -81,6 +93,27 @@ namespace CRAFT
         [JsonPropertyName("planetId")]
         public String PlanetId { get; set; }
 
+        [JsonPropertyName("unitOxygenLevel")]
+        public Double UnitOxygenLevel { get; set; }
+
+        [JsonPropertyName("unitHeatLevel")]
+        public Double UnitHeatLevel { get; set; }
+
+        [JsonPropertyName("unitPressureLevel")]
+        public Double UnitPressureLevel { get; set; }
+
+        [JsonPropertyName("unitPlantsLevel")]
+        public Double UnitPlantsLevel { get; set; }
+
+        [JsonPropertyName("unitInsectsLevel")]
+        public Double UnitInsectsLevel { get; set; }
+
+        [JsonPropertyName("unitAnimalsLevel")]
+        public Double UnitAnimalsLevel { get; set; }
+
+        [JsonPropertyName("unitPurificationLevel")]
+        public Double UnitPurificationLevel { get; set; }
+
         public static ChunkPlanet Dez(String rawChunk)
         {
             ChunkPlanet cp = JsonSerializer.Deserialize<ChunkPlanet>(rawChunk);
@@ -98,6 +131,8 @@ namespace CRAFT
     {
         [JsonPropertyName("name")]
         public String Name { get; set; }
+
+//        "inventoryId":3,"equipmentId":4,"playerPosition":"780.7311,27.57998,743.5934","playerRotation":"0,-0.07131982,0,-0.9974535","playerGaugeOxygen":280.0,"playerGaugeThirst":44.14990234375,"playerGaugeHealth":38.05516815185547,"playerGaugeToxic":0.0,"host":true,"planetId":"Prime"}
 
         public static ChunkPlayer Dez(String rawChunk)
         {
@@ -405,19 +440,19 @@ namespace CRAFT
         public Boolean RandomizeMineables { get; set; }
 
         [JsonPropertyName("modifierTerraformationPace")]
-        public float ModifierTerraformationPace { get; set; }
+        public Double ModifierTerraformationPace { get; set; }
 
         [JsonPropertyName("modifierPowerConsumption")]
-        public float ModifierPowerConsumption { get; set; }
+        public Double ModifierPowerConsumption { get; set; }
 
         [JsonPropertyName("modifierGaugeDrain")]
-        public float ModifierGaugeDrain { get; set; }
+        public Double ModifierGaugeDrain { get; set; }
 
         [JsonPropertyName("modifierMeteoOccurence")]
-        public float ModifierMeteoOccurence { get; set; }
+        public Double ModifierMeteoOccurence { get; set; }
 
         [JsonPropertyName("modifierMultiplayerTerraformationFactor")]
-        public float ModifierMultiplayerTerraformationFactor { get; set; }
+        public Double ModifierMultiplayerTerraformationFactor { get; set; }
 
         [JsonPropertyName("mode")]
         public String Mode { get; set; }
