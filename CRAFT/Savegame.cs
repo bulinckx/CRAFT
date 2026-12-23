@@ -12,6 +12,12 @@ namespace CRAFT
         public ChunkPlanet ChunkPlanet { get; set; }
         public ChunkPlayer ChunkPlayer { get; set; }
         public ChunkGobjects ChunkGobjects { get; set; }
+        public ChunkWobjects ChunkWobjects { get; set; }
+        public ChunkFooter ChunkFooter { get; set; }
+        public ChunkMessage ChunkMessage { get; set; }
+        public ChunkStoryEvent ChunkStoryEvent { get; set; }
+        public ChunkSaveDisplay ChunkSaveDisplay { get; set; }
+        public ChunkLayer ChunkLayer { get; set; }
 
         public Savegame(String rawChunks)
         {
@@ -25,19 +31,48 @@ namespace CRAFT
             this.ChunkPlanet = ChunkPlanet.Dez(this.RawChunks[1]);
             this.ChunkPlayer = ChunkPlayer.Dez(this.RawChunks[2]);
             this.ChunkGobjects = new ChunkGobjects(this.RawChunks[3]);
+            this.ChunkWobjects = new ChunkWobjects(this.RawChunks[4]);
+            this.ChunkFooter = ChunkFooter.Dez(this.RawChunks[5]);
+            this.ChunkMessage = new ChunkMessage(this.RawChunks[6]);
+            this.ChunkStoryEvent = new ChunkStoryEvent(this.RawChunks[7]);
+            this.ChunkSaveDisplay = ChunkSaveDisplay.Dez(this.RawChunks[8]);
+            this.ChunkLayer = new ChunkLayer(this.RawChunks[9]);
+        }
+
+        public String Zes()
+        {
+            String ending = Environment.NewLine + "@" + Environment.NewLine;
+            String json = this.ChunkTerraToken.Zes() + ending;
+            json += this.ChunkPlanet.Zes() + ending;
+            json += this.ChunkPlayer.Zes() + ending;
+            json += this.ChunkGobjects.Zes() + ending;
+            json += this.ChunkWobjects.Zes() + ending;
+            json += this.ChunkFooter.Zes() + ending;
+            json += this.ChunkMessage.Zes() + ending;
+            json += this.ChunkStoryEvent.Zes() + ending;
+            json += this.ChunkSaveDisplay.Zes() + ending;
+            json += this.ChunkLayer.Zes() + ending;
+            json += ending;
+
+            return json;
         }
     }
-    
+
     public class ChunkTerraToken
     {
         [JsonPropertyName("terraTokens")]
         public Int16 TerraTokens { get; set; }
 
-
         public static ChunkTerraToken Dez(String rawChunk)
         {
             ChunkTerraToken ctt = JsonSerializer.Deserialize<ChunkTerraToken>(rawChunk);
             return ctt;
+        }
+
+        public String Zes()
+        {
+            String json = JsonSerializer.Serialize<ChunkTerraToken>(this);
+            return json;
         }
     }
 
@@ -51,22 +86,35 @@ namespace CRAFT
             ChunkPlanet cp = JsonSerializer.Deserialize<ChunkPlanet>(rawChunk);
             return cp;
         }
+
+        public String Zes()
+        {
+            String json = JsonSerializer.Serialize<ChunkPlanet>(this);
+            return json;
+        }
     }
 
     public class ChunkPlayer
     {
         [JsonPropertyName("name")]
         public String Name { get; set; }
+
         public static ChunkPlayer Dez(String rawChunk)
         {
             ChunkPlayer cp = JsonSerializer.Deserialize<ChunkPlayer>(rawChunk);
             return cp;
         }
+
+        public String Zes()
+        {
+            String json = JsonSerializer.Serialize<ChunkPlayer>(this);
+            return json;
+        }
     }
 
     public class ChunkGobjects
     {
-        public IList<Gobjects> gids { get; set; }
+        public IList<Gobjects> Gids { get; set; }
 
         public ChunkGobjects(String rawChunk)
         {
@@ -75,14 +123,26 @@ namespace CRAFT
 
         public void Dez(String rawChunk)
         {
-            gids = new List<Gobjects>();
+            Gids = new List<Gobjects>();
 
             var gobs = rawChunk.Split('|');
             foreach (var json in gobs)
             {
                 Gobjects gb = JsonSerializer.Deserialize<Gobjects>(json);
-                gids.Add(gb);
+                Gids.Add(gb);
             }
+        }
+
+        public String Zes()
+        {
+            String json = String.Empty;
+            foreach (Gobjects gb in Gids)
+            {
+                if (!String.IsNullOrEmpty(json))
+                    json += "|";
+                json += JsonSerializer.Serialize<Gobjects>(gb);
+            }
+            return json;
         }
     }
 
@@ -117,5 +177,316 @@ namespace CRAFT
             else
                 return name.ToUpper().Equals(Text.ToUpper());
         }
+    }
+
+    public class ChunkWobjects
+    {
+        public IList<Wobjects> Wids { get; set; }
+
+        public ChunkWobjects(String rawChunk)
+        {
+            Dez(rawChunk);
+        }
+
+        public void Dez(String rawChunk)
+        {
+            Wids = new List<Wobjects>();
+
+            var gobs = rawChunk.Split('|');
+            foreach (var json in gobs)
+            {
+                Wobjects gb = JsonSerializer.Deserialize<Wobjects>(json);
+                gb.Dez();
+                Wids.Add(gb);
+            }
+        }
+
+        public String Zes()
+        {
+            String json = String.Empty;
+            foreach (Wobjects wd in Wids)
+            {
+                if (!String.IsNullOrEmpty(json))
+                    json += "|";
+                json += JsonSerializer.Serialize<Wobjects>(wd);
+            }
+            return json;
+        }
+    }
+
+    public class Wobjects
+    {
+        [JsonPropertyName("id")]
+        public Int64 Id { get; set; }
+
+        [JsonPropertyName("woIds")]
+        public String WoIds { get; set; }
+
+        [JsonIgnore]
+        public List<Int64> _woIds { get; set; }
+
+        [JsonPropertyName("size")]
+        public Int64 Size { get; set; }
+
+        public void Dez()
+        {
+            if (String.IsNullOrEmpty(WoIds))
+                return;
+
+            String[] woids = WoIds.Split(",");
+            if (woids.Any())
+            {
+                _woIds = new List<Int64>();
+
+                foreach (var w in woids)
+                {
+                    Int64 t = 0;
+                    if (Int64.TryParse(w, out t))
+                    {
+                        _woIds.Add(t);
+                    }
+                }
+            }
+        }
+
+        public void Zes()
+        {
+            WoIds = String.Empty;
+
+            foreach (var w in _woIds)
+            {
+                if (!String.IsNullOrEmpty(WoIds))
+                    WoIds += ",";
+                WoIds += w.ToString();
+            }
+        }
+    }
+
+    public class ChunkFooter
+    {
+        [JsonPropertyName("craftedObjects")]
+        public Int64 CraftedObjects { get; set; }
+
+        [JsonPropertyName("totalSaveFileLoad")]
+        public Int64 TotalSaveFileLoad { get; set; }
+
+        [JsonPropertyName("totalSaveFileTime")]
+        public Int64 TotalSaveFileTime { get; set; }
+
+        public static ChunkFooter Dez(String rawChunk)
+        {
+            ChunkFooter cf = JsonSerializer.Deserialize<ChunkFooter>(rawChunk);
+            return cf;
+        }
+
+        public String Zes()
+        {
+            String json = JsonSerializer.Serialize<ChunkFooter>(this);
+            return json;
+        }
+    }
+
+    public class ChunkMessage
+    {
+        public List<Message> Messages { get; set; }
+
+        public ChunkMessage(String rawChunk)
+        {
+            Dez(rawChunk);
+        }
+
+        public void Dez(String rawChunk)
+        {
+            Messages = new List<Message>();
+
+            var sms = rawChunk.Split('|');
+            foreach (var json in sms)
+            {
+                Message mes = JsonSerializer.Deserialize<Message>(json);
+                Messages.Add(mes);
+            }
+        }
+
+        public String Zes()
+        {
+            String json = String.Empty;
+            foreach (Message mes in Messages)
+            {
+                if (!String.IsNullOrEmpty(json))
+                    json += "|";
+                json += JsonSerializer.Serialize<Message>(mes);
+            }
+            return json;
+        }
+    }
+
+    public class Message
+    {
+        [JsonPropertyName("stringId")]
+        public String StringId { get; set; }
+
+        [JsonPropertyName("isRead")]
+        public Boolean IsRead { get; set; }
+    }
+
+    public class ChunkStoryEvent
+    {
+        public List<StoryEvent> StoryEvents { get; set; }
+
+        public ChunkStoryEvent(String rawChunk)
+        {
+            Dez(rawChunk);
+        }
+
+        public void Dez(String rawChunk)
+        {
+            StoryEvents = new List<StoryEvent>();
+
+            var ses = rawChunk.Split('|');
+            foreach (var json in ses)
+            {
+                StoryEvent se = JsonSerializer.Deserialize<StoryEvent>(json);
+                StoryEvents.Add(se);
+            }
+        }
+
+        public String Zes()
+        {
+            String json = String.Empty;
+            foreach (StoryEvent se in StoryEvents)
+            {
+                if (!String.IsNullOrEmpty(json))
+                    json += "|";
+                json += JsonSerializer.Serialize<StoryEvent>(se);
+            }
+            return json;
+        }
+    }
+
+    public class StoryEvent
+    {
+        [JsonPropertyName("stringId")]
+        public String StringId { get; set; }
+    }
+
+    public class ChunkSaveDisplay
+    {
+        [JsonPropertyName("saveDisplayName")]
+        public String SaveDisplayName { get; set; }
+
+        [JsonPropertyName("planetId")]
+        public String PlanetId { get; set; }
+
+        [JsonPropertyName("unlockedSpaceTrading")]
+        public Boolean UnlockedSpaceTrading { get; set; }
+
+        [JsonPropertyName("unlockedOreExtrators")]
+        public Boolean UnlockedOreExtrators { get; set; }
+
+        [JsonPropertyName("unlockedTeleporters")]
+        public Boolean UnlockedTeleporters { get; set; }
+
+        [JsonPropertyName("unlockedDrones")]
+        public Boolean UnlockedDrones { get; set; }
+
+        [JsonPropertyName("unlockedAutocrafter")]
+        public Boolean UnlockedAutocrafter { get; set; }
+
+        [JsonPropertyName("unlockedEverything")]
+        public Boolean UnlockedEverything { get; set; }
+
+        [JsonPropertyName("freeCraft")]
+        public Boolean FreeCraft { get; set; }
+
+        [JsonPropertyName("preInterplanetarySave")]
+        public Boolean PreInterplanetarySave { get; set; }
+
+        [JsonPropertyName("randomizeMineables")]
+        public Boolean RandomizeMineables { get; set; }
+
+        [JsonPropertyName("modifierTerraformationPace")]
+        public float ModifierTerraformationPace { get; set; }
+
+        [JsonPropertyName("modifierPowerConsumption")]
+        public float ModifierPowerConsumption { get; set; }
+
+        [JsonPropertyName("modifierGaugeDrain")]
+        public float ModifierGaugeDrain { get; set; }
+
+        [JsonPropertyName("modifierMeteoOccurence")]
+        public float ModifierMeteoOccurence { get; set; }
+
+        [JsonPropertyName("modifierMultiplayerTerraformationFactor")]
+        public float ModifierMultiplayerTerraformationFactor { get; set; }
+
+        [JsonPropertyName("mode")]
+        public String Mode { get; set; }
+
+        [JsonPropertyName("dyingConsequencesLabel")]
+        public String DyingConsequencesLabel { get; set; }
+
+        [JsonPropertyName("startLocationLabel")]
+        public String StartLocationLabel { get; set; }
+
+        [JsonPropertyName("worldSeed")]
+        public Int64 WorldSeed { get; set; }
+
+        [JsonPropertyName("hasPlayedIntro")]
+        public Boolean HasPlayedIntro { get; set; }
+
+        [JsonPropertyName("gameStartLocation")]
+        public String GameStartLocation { get; set; }
+
+        public static ChunkSaveDisplay Dez(String rawChunk)
+        {
+            ChunkSaveDisplay csd = JsonSerializer.Deserialize<ChunkSaveDisplay>(rawChunk);
+            return csd;
+        }
+
+        public String Zes()
+        {
+            String json = JsonSerializer.Serialize<ChunkSaveDisplay>(this);
+            return json;
+        }
+    }
+
+    public class ChunkLayer
+    {
+        public List<Layer> Layers { get; set; }
+
+        public ChunkLayer(String rawChunk)
+        {
+            Dez(rawChunk);
+        }
+
+        public void Dez(String rawChunk)
+        {
+            Layers = new List<Layer>();
+
+            var lys = rawChunk.Split('|');
+            foreach (var json in lys)
+            {
+                Layer ly = JsonSerializer.Deserialize<Layer>(json);
+                Layers.Add(ly);
+            }
+        }
+
+        public String Zes()
+        {
+            String json = String.Empty;
+            foreach (Layer ly in Layers)
+            {
+                if (!String.IsNullOrEmpty(json))
+                    json += "|";
+                json += JsonSerializer.Serialize<Layer>(ly);
+            }
+            return json;
+        }
+    }
+
+    public class Layer
+    {
+        [JsonPropertyName("stringId")]
+        public String StringId { get; set; }
     }
 }

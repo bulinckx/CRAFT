@@ -40,7 +40,7 @@ namespace CRAFT
             LoadFile(fileName);
 
             //teste
-            foreach (var g in this.LoadedSaveGame.ChunkGobjects.gids)
+            foreach (var g in this.LoadedSaveGame.ChunkGobjects.Gids)
             {
                 if (g.IsContainer())
                     txtLog.Text += "-" + g.Text + Environment.NewLine;
