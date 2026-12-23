@@ -1,0 +1,85 @@
+using System.ComponentModel;
+using System.Text;
+
+namespace CRAFT
+{
+    public partial class MainForm : Form
+    {
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public CraftIniFile IniFile { get; set; }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public Savegame? LoadedSaveGame { get; set; }
+
+        public MainForm()
+        {
+            InitializeComponent();
+            this.IniFile = Business.GetIniFile();
+            StartUI();
+        }
+
+        private void StartUI()
+        {
+            txtfileName.Text = this.IniFile.SavesFolder;
+        }
+
+        private void btnOpenFile_Click(object sender, EventArgs e)
+        {
+            openSaveFileDialog.InitialDirectory = txtfileName.Text;
+            if (openSaveFileDialog.ShowDialog() == DialogResult.OK)
+                OpenFile(openSaveFileDialog.FileName);
+        }
+
+        private void OpenFile(String fileName)
+        {
+            String folder = SetDefaultSaveFolder(fileName);
+
+            if (!ZipExtractor.isXmlFile(fileName))
+                fileName = ZipExtractor.ExtractZipFile(fileName);
+
+            LoadFile(fileName);
+
+            //teste
+            foreach (var g in this.LoadedSaveGame.ChunkGobjects.gids)
+            {
+                if (g.IsContainer())
+                    txtLog.Text += "-" + g.Text + Environment.NewLine;
+            }
+        }
+
+        private String SetDefaultSaveFolder(String fileName)
+        {
+            this.Text = openSaveFileDialog.FileName;
+            String folder = System.IO.Path.GetDirectoryName(fileName) ?? String.Empty;
+            this.IniFile?.SetDefaultSaveFolder(folder);
+
+            return folder;
+        }
+
+        private void LoadFile(String fileName)
+        {
+            FileStream fileStream = new FileStream(fileName, FileMode.Open, FileAccess.Read, FileShare.None);
+
+            Task<String> task = Task<String>.Run(async () => await ReplaceInStream(fileStream));
+            String xmlText = task.Result;
+
+            this.LoadedSaveGame = new Savegame(xmlText);
+        }
+
+        private async Task<string> ReplaceInStream(Stream sourceStream)
+        {
+            var replacementTable = new Dictionary<string, string>
+              {
+                { "True", "true" },
+                { "False", "false" },
+                { "\r", ""},
+                { "\n", ""},
+              };
+
+            await using var streamReader = new StringReplaceStreamReader(sourceStream, Encoding.UTF8, replacementTable);
+            string text = await streamReader.ReadToEndAsync();
+
+            return text;
+        }
+    }
+}
