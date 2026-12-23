@@ -13,7 +13,7 @@ What shouldn't I use this for?
 To spoil the game fun.
 
 How to use it?
-Open a savegame, hack it, save it, use it.
+Open a savegame, hack it, save it, play it.
 
 Game developer endorse it?
 In no way, most probably they hate it.
