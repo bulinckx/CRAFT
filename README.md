@@ -22,4 +22,4 @@ Is it free to use and modify?
 Sure pal! If you feel generous, pay me for a coffee, I do love coffee =D
 
 
-[![](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/ncp/payment/F8ULFSULHLUTC)
+[![](https://www.paypal.com/donate/?business=3REAXCDTMYWSS&no_recurring=0&item_name=Buy+a+cofee+for+me+%3DD&currency_code=USD)
