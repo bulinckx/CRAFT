@@ -1,2 +1,22 @@
 # CRAFT
 Planet Crafter Savegame Editor
+
+FAQ
+
+Why?
+Why not?
+
+What would I even use this for?
+To move stuff from one container to another.
+
+What shouldn't I use this for?
+To spoil the game fun.
+
+How to use it?
+Open a savegame, hack it, save it, use it.
+
+Game developer endorse it?
+In no way, most probably they hate it.
+
+Is it free to use and modify?
+Sure pal! If you feel generous, pay me for a coffee, I do love coffee =D
