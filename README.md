@@ -20,3 +20,6 @@ In no way, most probably they hate it.
 
 Is it free to use and modify?
 Sure pal! If you feel generous, pay me for a coffee, I do love coffee =D
+
+
+[![](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/ncp/payment/F8ULFSULHLUTC)
