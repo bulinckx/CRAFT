@@ -132,7 +132,35 @@ namespace CRAFT
         [JsonPropertyName("name")]
         public String Name { get; set; }
 
-//        "inventoryId":3,"equipmentId":4,"playerPosition":"780.7311,27.57998,743.5934","playerRotation":"0,-0.07131982,0,-0.9974535","playerGaugeOxygen":280.0,"playerGaugeThirst":44.14990234375,"playerGaugeHealth":38.05516815185547,"playerGaugeToxic":0.0,"host":true,"planetId":"Prime"}
+        [JsonPropertyName("inventoryId")]
+        public Int64 InventoryId { get; set; }
+
+        [JsonPropertyName("equipmentId")]
+        public Int64 EquipmentId { get; set; }
+
+        [JsonPropertyName("playerPosition")]
+        public String PlayerPosition { get; set; }
+
+        [JsonPropertyName("playerRotation")]
+        public String PlayerRotation { get; set; }
+
+        [JsonPropertyName("playerGaugeOxygen")]
+        public Double PlayerGaugeOxygen { get; set; }
+
+        [JsonPropertyName("playerGaugeThirst")]
+        public Double PlayerGaugeThirst { get; set; }
+
+        [JsonPropertyName("playerGaugeHealth")]
+        public Double PlayerGaugeHealth { get; set; }
+
+        [JsonPropertyName("playerGaugeToxic")]
+        public Double PlayerGaugeToxic { get; set; }
+
+        [JsonPropertyName("host")]
+        public Boolean Host { get; set; }
+
+        [JsonPropertyName("planetId")]
+        public String PlanetId { get; set; }
 
         public static ChunkPlayer Dez(String rawChunk)
         {
@@ -170,11 +198,12 @@ namespace CRAFT
 
         public String Zes()
         {
+            String ending = "|" + Environment.NewLine;
             String json = String.Empty;
             foreach (Gobjects gb in Gids)
             {
                 if (!String.IsNullOrEmpty(json))
-                    json += "|";
+                    json += ending;
                 json += JsonSerializer.Serialize<Gobjects>(gb);
             }
             return json;
@@ -238,11 +267,12 @@ namespace CRAFT
 
         public String Zes()
         {
+            String ending = "|" + Environment.NewLine;
             String json = String.Empty;
             foreach (Wobjects wd in Wids)
             {
                 if (!String.IsNullOrEmpty(json))
-                    json += "|";
+                    json += ending;
                 json += JsonSerializer.Serialize<Wobjects>(wd);
             }
             return json;
