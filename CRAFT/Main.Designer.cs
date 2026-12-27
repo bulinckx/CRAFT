@@ -32,7 +32,7 @@
             txtfileName = new TextBox();
             btnOpenFile = new Button();
             pnlMenu = new Panel();
-            button2 = new Button();
+            btnSalvar = new Button();
             pnlText = new Panel();
             txtLog = new TextBox();
             openSaveFileDialog = new OpenFileDialog();
@@ -72,7 +72,7 @@
             // 
             // pnlMenu
             // 
-            pnlMenu.Controls.Add(button2);
+            pnlMenu.Controls.Add(btnSalvar);
             pnlMenu.Dock = DockStyle.Left;
             pnlMenu.Location = new Point(0, 49);
             pnlMenu.Name = "pnlMenu";
@@ -81,12 +81,13 @@
             // 
             // button2
             // 
-            button2.Location = new Point(4, 189);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 23);
-            button2.TabIndex = 1;
-            button2.Text = "button2";
-            button2.UseVisualStyleBackColor = true;
+            btnSalvar.Location = new Point(4, 189);
+            btnSalvar.Name = "btnSalvar";
+            btnSalvar.Size = new Size(75, 23);
+            btnSalvar.TabIndex = 1;
+            btnSalvar.Text = "Salvar";
+            btnSalvar.UseVisualStyleBackColor = true;
+            btnSalvar.Click += btnSalvar_Click;
             // 
             // pnlText
             // 
@@ -135,7 +136,7 @@
         private Panel pnlMenu;
         private TextBox txtfileName;
         private Button btnOpenFile;
-        private Button button2;
+        private Button btnSalvar;
         private Panel pnlText;
         private TextBox txtLog;
         private OpenFileDialog openSaveFileDialog;

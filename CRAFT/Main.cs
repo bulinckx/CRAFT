@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Reflection.Metadata;
 using System.Text;
 
 namespace CRAFT
@@ -80,6 +81,17 @@ namespace CRAFT
             string text = await streamReader.ReadToEndAsync();
 
             return text;
+        }
+        private void btnSalvar_Click(object sender, EventArgs e)
+        {
+            if (this.LoadedSaveGame == null)
+                throw new Exception("Nothing to save!");
+            else
+            {
+                String json = this.LoadedSaveGame.Zes();
+                String path = this.IniFile.SavesFolder + "_HACKED.JSON";
+                File.WriteAllText(path, json);
+            }
         }
     }
 }
