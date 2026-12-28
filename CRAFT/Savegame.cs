@@ -181,7 +181,7 @@ namespace CRAFT
         private Double Parse(String val)
         {
             Double _x = 0;
-            if (Double.TryParse(val.Replace(',','.'), NumberStyles.Any, CultureInfo.InvariantCulture, out _x))
+            if (Double.TryParse(val.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out _x))
                 return _x;
             else
                 throw new Exception($"{val} is not a valid float number!");
@@ -281,11 +281,24 @@ namespace CRAFT
             String json = JsonSerializer.Serialize<ChunkPlayer>(this, options);
             return json;
         }
+
+        public void Cheat(Boolean cheat, String _x, String _y, String _z)
+        {
+            this.PlayerPosition = this._PlayerPosition.Update(_x, _y, _z);
+            if (cheat)
+            {
+                this.PlayerGaugeOxygen = 999.0;
+                this.PlayerGaugeThirst = 999.0;
+                this.PlayerGaugeHealth = 999.0;
+                this.PlayerGaugeToxic = 0.0;
+            }
+        }
     }
 
     public class ChunkGobjects
     {
         public IList<Gobjects> Gids { get; set; }
+        public IList<Gobjects> Containers { get; set; }
 
         public ChunkGobjects(String rawChunk)
         {
@@ -295,11 +308,14 @@ namespace CRAFT
         public void Dez(String rawChunk)
         {
             Gids = new List<Gobjects>();
+            Containers = new List<Gobjects>();
 
             var gobs = rawChunk.Split('|');
             foreach (var json in gobs)
             {
                 Gobjects gb = JsonSerializer.Deserialize<Gobjects>(json);
+                if (gb.IsContainer(true))
+                    Containers.Add(gb);
                 Gids.Add(gb);
             }
         }
@@ -317,10 +333,17 @@ namespace CRAFT
             }
             return json;
         }
+
+        public List<Gobjects> GetGobjects(List<Int64> ids)
+        {
+            return Gids.Where(g => ids.Contains(g.Id)).ToList();
+        }
     }
 
     public class Gobjects
     {
+        String[] validContainers = ["Container1", "Container2", "Container3", "Container4", "Container5"];
+
         [JsonPropertyName("id")]
         public Int64 Id { get; set; }
 
@@ -348,15 +371,17 @@ namespace CRAFT
         [JsonPropertyName("grwth")]
         public Int64? Grwth { get; set; }
 
-
-        public Boolean IsContainer()
+        public Boolean IsContainer(Boolean hasName)
         {
-            String[] validContainers = ["Container1", "Container2", "Container3", "Container4", "Container5"];
-
             if (String.IsNullOrEmpty(Gid))
                 return false;
             else
-                return LiId != null && validContainers.Contains(Gid);
+                if (LiId == null || !validContainers.Contains(Gid))
+                    return false;
+                else
+                    if (hasName)
+                        return !String.IsNullOrEmpty(Text);
+                    else return true;
         }
 
         public Boolean IsNamed(String name)
@@ -402,6 +427,37 @@ namespace CRAFT
                 json += JsonSerializer.Serialize<Wobjects>(wd, options);
             }
             return json;
+        }
+
+        public List<Int64> GetWoids(List<Int64> ids)
+        {
+            List<Int64> woids = new List<Int64>();
+            foreach (Wobjects wobj in Wids)
+            {
+                if (ids.Contains(wobj.Id))
+                    woids.AddRange(wobj._woIds);
+            }
+
+            return woids;
+        }
+
+        public void AddWoids(Int64 id, List<Int64> woids)
+        {
+            Wobjects wobj = Wids.FirstOrDefault(w=> w.Id == id);
+            wobj._woIds.AddRange(woids);
+            wobj.Zes();
+        }
+
+        public void RemoveWoids(Int64 id, List<Int64> woids)
+        {
+            Wobjects wobj = Wids.FirstOrDefault(w => w.Id == id);
+
+            foreach(Int64 w in woids)
+            {
+                wobj._woIds.Remove(w);
+            }
+            
+            wobj.Zes();
         }
     }
 
