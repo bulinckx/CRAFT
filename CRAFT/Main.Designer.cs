@@ -32,6 +32,12 @@
             txtfileName = new TextBox();
             btnOpenFile = new Button();
             pnlMenu = new Panel();
+            grpContainer = new GroupBox();
+            btnDeliver = new Button();
+            lblFilter = new Label();
+            txtFilter = new TextBox();
+            lbxFrom = new CheckedListBox();
+            lbxTo = new ListBox();
             gbxPlayer = new GroupBox();
             chkPlayerCheat = new CheckBox();
             btnSetPlayer = new Button();
@@ -45,17 +51,11 @@
             pnlText = new Panel();
             txtLog = new TextBox();
             openSaveFileDialog = new OpenFileDialog();
-            grpContainer = new GroupBox();
-            lbxTo = new ListBox();
-            lbxFrom = new CheckedListBox();
-            txtFilter = new TextBox();
-            lblFilter = new Label();
-            btnDeliver = new Button();
             pnlFileMenu.SuspendLayout();
             pnlMenu.SuspendLayout();
+            grpContainer.SuspendLayout();
             gbxPlayer.SuspendLayout();
             pnlText.SuspendLayout();
-            grpContainer.SuspendLayout();
             SuspendLayout();
             // 
             // pnlFileMenu
@@ -95,8 +95,67 @@
             pnlMenu.Dock = DockStyle.Left;
             pnlMenu.Location = new Point(0, 49);
             pnlMenu.Name = "pnlMenu";
-            pnlMenu.Size = new Size(693, 401);
+            pnlMenu.Size = new Size(315, 401);
             pnlMenu.TabIndex = 1;
+            // 
+            // grpContainer
+            // 
+            grpContainer.Controls.Add(btnDeliver);
+            grpContainer.Controls.Add(lblFilter);
+            grpContainer.Controls.Add(txtFilter);
+            grpContainer.Controls.Add(lbxFrom);
+            grpContainer.Controls.Add(lbxTo);
+            grpContainer.Location = new Point(7, 176);
+            grpContainer.Name = "grpContainer";
+            grpContainer.Size = new Size(302, 156);
+            grpContainer.TabIndex = 3;
+            grpContainer.TabStop = false;
+            grpContainer.Text = "Container";
+            // 
+            // btnDeliver
+            // 
+            btnDeliver.Location = new Point(132, 22);
+            btnDeliver.Name = "btnDeliver";
+            btnDeliver.Size = new Size(24, 94);
+            btnDeliver.TabIndex = 4;
+            btnDeliver.Text = ">";
+            btnDeliver.UseVisualStyleBackColor = true;
+            btnDeliver.Click += btnDeliver_Click;
+            // 
+            // lblFilter
+            // 
+            lblFilter.AutoSize = true;
+            lblFilter.Location = new Point(12, 128);
+            lblFilter.Name = "lblFilter";
+            lblFilter.Size = new Size(36, 15);
+            lblFilter.TabIndex = 3;
+            lblFilter.Text = "Filter:";
+            // 
+            // txtFilter
+            // 
+            txtFilter.Location = new Point(54, 125);
+            txtFilter.Name = "txtFilter";
+            txtFilter.PlaceholderText = "Use wildicards, like Seed* for all seeds";
+            txtFilter.Size = new Size(233, 23);
+            txtFilter.TabIndex = 2;
+            txtFilter.Text = "*";
+            // 
+            // lbxFrom
+            // 
+            lbxFrom.FormattingEnabled = true;
+            lbxFrom.Location = new Point(6, 22);
+            lbxFrom.Name = "lbxFrom";
+            lbxFrom.Size = new Size(120, 94);
+            lbxFrom.TabIndex = 1;
+            // 
+            // lbxTo
+            // 
+            lbxTo.FormattingEnabled = true;
+            lbxTo.Location = new Point(162, 22);
+            lbxTo.Name = "lbxTo";
+            lbxTo.Size = new Size(120, 94);
+            lbxTo.TabIndex = 0;
+            lbxTo.SelectedValueChanged += lbxTo_SelectedValueChanged;
             // 
             // gbxPlayer
             // 
@@ -197,9 +256,9 @@
             // 
             pnlText.Controls.Add(txtLog);
             pnlText.Dock = DockStyle.Fill;
-            pnlText.Location = new Point(693, 49);
+            pnlText.Location = new Point(315, 49);
             pnlText.Name = "pnlText";
-            pnlText.Size = new Size(107, 401);
+            pnlText.Size = new Size(485, 401);
             pnlText.TabIndex = 2;
             // 
             // txtLog
@@ -209,68 +268,12 @@
             txtLog.Multiline = true;
             txtLog.Name = "txtLog";
             txtLog.ScrollBars = ScrollBars.Both;
-            txtLog.Size = new Size(107, 401);
+            txtLog.Size = new Size(485, 401);
             txtLog.TabIndex = 0;
             // 
             // openSaveFileDialog
             // 
             openSaveFileDialog.FileName = "*.json";
-            // 
-            // grpContainer
-            // 
-            grpContainer.Controls.Add(btnDeliver);
-            grpContainer.Controls.Add(lblFilter);
-            grpContainer.Controls.Add(txtFilter);
-            grpContainer.Controls.Add(lbxFrom);
-            grpContainer.Controls.Add(lbxTo);
-            grpContainer.Location = new Point(7, 176);
-            grpContainer.Name = "grpContainer";
-            grpContainer.Size = new Size(485, 156);
-            grpContainer.TabIndex = 3;
-            grpContainer.TabStop = false;
-            grpContainer.Text = "Container";
-            // 
-            // lbxTo
-            // 
-            lbxTo.FormattingEnabled = true;
-            lbxTo.Location = new Point(162, 22);
-            lbxTo.Name = "lbxTo";
-            lbxTo.Size = new Size(120, 94);
-            lbxTo.TabIndex = 0;
-            // 
-            // lbxFrom
-            // 
-            lbxFrom.FormattingEnabled = true;
-            lbxFrom.Location = new Point(6, 22);
-            lbxFrom.Name = "lbxFrom";
-            lbxFrom.Size = new Size(120, 94);
-            lbxFrom.TabIndex = 1;
-            // 
-            // txtFilter
-            // 
-            txtFilter.Location = new Point(54, 125);
-            txtFilter.Name = "txtFilter";
-            txtFilter.Size = new Size(233, 23);
-            txtFilter.TabIndex = 2;
-            // 
-            // lblFilter
-            // 
-            lblFilter.AutoSize = true;
-            lblFilter.Location = new Point(12, 128);
-            lblFilter.Name = "lblFilter";
-            lblFilter.Size = new Size(36, 15);
-            lblFilter.TabIndex = 3;
-            lblFilter.Text = "Filter:";
-            // 
-            // btnDeliver
-            // 
-            btnDeliver.Location = new Point(132, 22);
-            btnDeliver.Name = "btnDeliver";
-            btnDeliver.Size = new Size(24, 94);
-            btnDeliver.TabIndex = 4;
-            btnDeliver.Text = ">";
-            btnDeliver.UseVisualStyleBackColor = true;
-            btnDeliver.Click += btnDeliver_Click;
             // 
             // MainForm
             // 
@@ -282,15 +285,16 @@
             Controls.Add(pnlFileMenu);
             Name = "MainForm";
             Text = "CRAFT";
+            Load += MainForm_Load;
             pnlFileMenu.ResumeLayout(false);
             pnlFileMenu.PerformLayout();
             pnlMenu.ResumeLayout(false);
+            grpContainer.ResumeLayout(false);
+            grpContainer.PerformLayout();
             gbxPlayer.ResumeLayout(false);
             gbxPlayer.PerformLayout();
             pnlText.ResumeLayout(false);
             pnlText.PerformLayout();
-            grpContainer.ResumeLayout(false);
-            grpContainer.PerformLayout();
             ResumeLayout(false);
         }
 

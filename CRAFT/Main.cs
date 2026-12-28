@@ -1,8 +1,7 @@
 using System.ComponentModel;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using ToolTip = System.Windows.Forms.ToolTip;
 
 namespace CRAFT
 {
@@ -151,12 +150,14 @@ namespace CRAFT
             var widsFrom = this.LoadedSaveGame.ChunkWobjects.GetWoids(lids); // list ids from the woid list of the gobjects container
             var guds = this.LoadedSaveGame.ChunkGobjects.GetGobjects(widsFrom); // get the gbojects (only useful for filtering)
             List<Int64> toMove = new List<Int64>();
+            Gobjects containerTo = lbxTo.SelectedItem as Gobjects;
 
             foreach (Gobjects gob in guds)
             {
                 if (gob.Gid.Like(txtFilter.Text))
                 {
                     toMove.Add(gob.Id);
+                    txtLog.AppendText($"{gob.Gid} >> {containerTo.Text}{Environment.NewLine}");
                 }
             }
 
@@ -166,12 +167,39 @@ namespace CRAFT
                 this.LoadedSaveGame.ChunkWobjects.RemoveWoids(lid, toMove);
             }
 
-            // add objects
-            Gobjects containerTo = lbxTo.SelectedItem as Gobjects;
+            // add objects          
             this.LoadedSaveGame.ChunkWobjects.AddWoids(containerTo.LiId.GetValueOrDefault(), toMove);
-            //this.LoadedSaveGame.ChunkWobjects.Zes();
 
             LoadContainers();
+        }
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+            ToolTip toolTip = new ToolTip();
+
+            // Optional visual and timing settings
+            toolTip.ToolTipTitle = "filter";
+            toolTip.ToolTipIcon = ToolTipIcon.Info;
+            toolTip.IsBalloon = true; // Gives it a speech-bubble shape
+            toolTip.AutoPopDelay = 5000; // Stays visible for 5 seconds
+            toolTip.InitialDelay = 100;  // Appears after 0.5 seconds
+
+            // Attach the tip to your TextBox
+            toolTip.SetToolTip(txtFilter, "Use wildcards and internal names: * = everything, Seed* = all seeds");
+        }
+
+        private void lbxTo_SelectedValueChanged(object sender, EventArgs e)
+        {
+            Gobjects x = ((sender as ListBox).SelectedItem as Gobjects);
+
+            for (int i = 0; i < lbxFrom.Items.Count; i++)
+            {
+                Gobjects z = (lbxFrom.Items[i] as Gobjects);
+                if (z.Id == x.Id)
+                {
+                    lbxFrom.SetItemChecked(i, false);
+                }
+            }
         }
     }
 
