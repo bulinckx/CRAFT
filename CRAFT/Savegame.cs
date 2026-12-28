@@ -443,8 +443,10 @@ namespace CRAFT
 
         public void AddWoids(Int64 id, List<Int64> woids)
         {
-            Wobjects wobj = Wids.FirstOrDefault(w=> w.Id == id);
+            Wobjects wobj = Wids.FirstOrDefault(w => w.Id == id);
             wobj._woIds.AddRange(woids);
+            if (wobj.Size < wobj._woIds.Count)
+                wobj.Size = wobj._woIds.Count;
             wobj.Zes();
         }
 
@@ -452,11 +454,11 @@ namespace CRAFT
         {
             Wobjects wobj = Wids.FirstOrDefault(w => w.Id == id);
 
-            foreach(Int64 w in woids)
+            foreach (Int64 w in woids)
             {
                 wobj._woIds.Remove(w);
             }
-            
+
             wobj.Zes();
         }
     }
