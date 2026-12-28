@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Reflection.Metadata;
 using System.Text;
 
 namespace CRAFT
@@ -47,12 +46,22 @@ namespace CRAFT
 
             LoadFile(fileName);
 
+            LoadPlayer();
+
             //teste
             foreach (var g in this.LoadedSaveGame.ChunkGobjects.Gids)
             {
                 if (g.IsContainer())
                     txtLog.Text += "-" + g.Text + Environment.NewLine;
             }
+        }
+
+        private void LoadPlayer()
+        {
+            Position pos = this.LoadedSaveGame.ChunkPlayer._PlayerPosition;
+            txtPlayer_x.Text = pos.x.ToString();
+            txtPlayer_y.Text = pos.y.ToString();
+            txtPlayer_z.Text = pos.z.ToString();
         }
 
         private String SetDefaultSaveFolder(String fileName)
@@ -96,9 +105,14 @@ namespace CRAFT
             else
             {
                 String json = this.LoadedSaveGame.Zes();
-                String path = Path.Combine(this.IniFile.SavesFolder, this.LoadedSaveGame.OriginalfileName + "HACKED.json");
+                String path = Path.Combine(this.IniFile.SavesFolder, this.LoadedSaveGame.OriginalfileName + " - HACKED.json");
                 File.WriteAllText(path, json, UTF7Encoding.ASCII);
             }
+        }
+
+        private void btnSetPlayer_Click(object sender, EventArgs e)
+        {
+            this.LoadedSaveGame.ChunkPlayer.PlayerPosition = this.LoadedSaveGame.ChunkPlayer._PlayerPosition.Update(txtPlayer_x.Text, txtPlayer_y.Text, txtPlayer_z.Text);
         }
     }
 }

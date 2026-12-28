@@ -1,6 +1,9 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+//using static System.Runtime.InteropServices.JavaScript.JSType;
+using System;
 
 namespace CRAFT
 {
@@ -173,6 +176,52 @@ namespace CRAFT
         }
     }
 
+    public class Position
+    {
+        private Double Parse(String val)
+        {
+            Double _x = 0;
+            if (Double.TryParse(val.Replace(',','.'), NumberStyles.Any, CultureInfo.InvariantCulture, out _x))
+                return _x;
+            else
+                throw new Exception($"{val} is not a valid float number!");
+        }
+
+        public Position(String xyz)
+        {
+            Dez(xyz);
+        }
+
+        public void Dez(String xyz)
+        {
+            var values = xyz.Split(',');
+            if (values.Length < 3)
+                throw new Exception($"{xyz} is not a valid position in the XYZ axis!");
+
+            this.x = this.Parse(values[0]);
+            this.y = this.Parse(values[1]);
+            this.z = this.Parse(values[2]);
+        }
+
+        public String Zes()
+        {
+            return String.Create(CultureInfo.InvariantCulture, $"{this.x:F2},{this.y:F2},{this.z:F2}");
+        }
+
+        public String Update(String _x, String _y, String _z)
+        {
+            this.x = Parse(_x);
+            this.y = Parse(_y);
+            this.z = Parse(_z);
+
+            return this.Zes();
+        }
+
+        public Double x { get; set; }
+        public Double y { get; set; }
+        public Double z { get; set; }
+    }
+
     public class ChunkPlayer
     {
         [JsonPropertyName("name")]
@@ -186,6 +235,13 @@ namespace CRAFT
 
         [JsonPropertyName("playerPosition")]
         public String PlayerPosition { get; set; }
+
+        [JsonIgnore]
+        public Position _PlayerPosition
+        {
+            get { return new Position(PlayerPosition); }
+            set { PlayerPosition = this.Zes(); }
+        }
 
         [JsonPropertyName("playerRotation")]
         public String PlayerRotation { get; set; }
@@ -216,7 +272,12 @@ namespace CRAFT
 
         public String Zes()
         {
-            JsonSerializerOptions options = new JsonSerializerOptions() { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
+            JsonSerializerOptions options = new JsonSerializerOptions()
+            {
+                DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+                ReferenceHandler = ReferenceHandler.IgnoreCycles,
+                WriteIndented = true
+            };
             String json = JsonSerializer.Serialize<ChunkPlayer>(this, options);
             return json;
         }
@@ -286,7 +347,7 @@ namespace CRAFT
 
         [JsonPropertyName("grwth")]
         public Int64? Grwth { get; set; }
-        
+
 
         public Boolean IsContainer()
         {

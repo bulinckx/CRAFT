@@ -32,12 +32,21 @@
             txtfileName = new TextBox();
             btnOpenFile = new Button();
             pnlMenu = new Panel();
+            gbxPlayer = new GroupBox();
+            txtPlayer_z = new TextBox();
+            txtPlayer_y = new TextBox();
+            txtPlayer_x = new TextBox();
+            lblplayer_y = new Label();
+            lblplayer_z = new Label();
+            lblplayer_x = new Label();
             btnSalvar = new Button();
             pnlText = new Panel();
             txtLog = new TextBox();
             openSaveFileDialog = new OpenFileDialog();
+            btnSetPlayer = new Button();
             pnlFileMenu.SuspendLayout();
             pnlMenu.SuspendLayout();
+            gbxPlayer.SuspendLayout();
             pnlText.SuspendLayout();
             SuspendLayout();
             // 
@@ -72,20 +81,85 @@
             // 
             // pnlMenu
             // 
+            pnlMenu.Controls.Add(gbxPlayer);
             pnlMenu.Controls.Add(btnSalvar);
             pnlMenu.Dock = DockStyle.Left;
             pnlMenu.Location = new Point(0, 49);
             pnlMenu.Name = "pnlMenu";
-            pnlMenu.Size = new Size(82, 401);
+            pnlMenu.Size = new Size(263, 401);
             pnlMenu.TabIndex = 1;
             // 
-            // button2
+            // gbxPlayer
             // 
-            btnSalvar.Location = new Point(4, 189);
+            gbxPlayer.Controls.Add(btnSetPlayer);
+            gbxPlayer.Controls.Add(txtPlayer_z);
+            gbxPlayer.Controls.Add(txtPlayer_y);
+            gbxPlayer.Controls.Add(txtPlayer_x);
+            gbxPlayer.Controls.Add(lblplayer_y);
+            gbxPlayer.Controls.Add(lblplayer_z);
+            gbxPlayer.Controls.Add(lblplayer_x);
+            gbxPlayer.Location = new Point(3, 3);
+            gbxPlayer.Name = "gbxPlayer";
+            gbxPlayer.Size = new Size(256, 142);
+            gbxPlayer.TabIndex = 2;
+            gbxPlayer.TabStop = false;
+            gbxPlayer.Text = "Player";
+            // 
+            // txtPlayer_z
+            // 
+            txtPlayer_z.Location = new Point(28, 78);
+            txtPlayer_z.Name = "txtPlayer_z";
+            txtPlayer_z.Size = new Size(210, 23);
+            txtPlayer_z.TabIndex = 5;
+            // 
+            // txtPlayer_y
+            // 
+            txtPlayer_y.Location = new Point(28, 49);
+            txtPlayer_y.Name = "txtPlayer_y";
+            txtPlayer_y.Size = new Size(210, 23);
+            txtPlayer_y.TabIndex = 4;
+            // 
+            // txtPlayer_x
+            // 
+            txtPlayer_x.Location = new Point(28, 20);
+            txtPlayer_x.Name = "txtPlayer_x";
+            txtPlayer_x.Size = new Size(210, 23);
+            txtPlayer_x.TabIndex = 3;
+            // 
+            // lblplayer_y
+            // 
+            lblplayer_y.AutoSize = true;
+            lblplayer_y.Location = new Point(10, 52);
+            lblplayer_y.Name = "lblplayer_y";
+            lblplayer_y.Size = new Size(13, 15);
+            lblplayer_y.TabIndex = 2;
+            lblplayer_y.Text = "y";
+            // 
+            // lblplayer_z
+            // 
+            lblplayer_z.AutoSize = true;
+            lblplayer_z.Location = new Point(10, 81);
+            lblplayer_z.Name = "lblplayer_z";
+            lblplayer_z.Size = new Size(12, 15);
+            lblplayer_z.TabIndex = 1;
+            lblplayer_z.Text = "z";
+            // 
+            // lblplayer_x
+            // 
+            lblplayer_x.AutoSize = true;
+            lblplayer_x.Location = new Point(9, 23);
+            lblplayer_x.Name = "lblplayer_x";
+            lblplayer_x.Size = new Size(13, 15);
+            lblplayer_x.TabIndex = 0;
+            lblplayer_x.Text = "x";
+            // 
+            // btnSalvar
+            // 
+            btnSalvar.Location = new Point(3, 375);
             btnSalvar.Name = "btnSalvar";
-            btnSalvar.Size = new Size(75, 23);
+            btnSalvar.Size = new Size(257, 23);
             btnSalvar.TabIndex = 1;
-            btnSalvar.Text = "Salvar";
+            btnSalvar.Text = "Save hacked file";
             btnSalvar.UseVisualStyleBackColor = true;
             btnSalvar.Click += btnSalvar_Click;
             // 
@@ -93,9 +167,9 @@
             // 
             pnlText.Controls.Add(txtLog);
             pnlText.Dock = DockStyle.Fill;
-            pnlText.Location = new Point(82, 49);
+            pnlText.Location = new Point(263, 49);
             pnlText.Name = "pnlText";
-            pnlText.Size = new Size(718, 401);
+            pnlText.Size = new Size(537, 401);
             pnlText.TabIndex = 2;
             // 
             // txtLog
@@ -105,12 +179,22 @@
             txtLog.Multiline = true;
             txtLog.Name = "txtLog";
             txtLog.ScrollBars = ScrollBars.Both;
-            txtLog.Size = new Size(718, 401);
+            txtLog.Size = new Size(537, 401);
             txtLog.TabIndex = 0;
             // 
             // openSaveFileDialog
             // 
             openSaveFileDialog.FileName = "*.json";
+            // 
+            // btnSetPlayer
+            // 
+            btnSetPlayer.Location = new Point(4, 107);
+            btnSetPlayer.Name = "btnSetPlayer";
+            btnSetPlayer.Size = new Size(250, 23);
+            btnSetPlayer.TabIndex = 6;
+            btnSetPlayer.Text = "Set";
+            btnSetPlayer.UseVisualStyleBackColor = true;
+            btnSetPlayer.Click += btnSetPlayer_Click;
             // 
             // MainForm
             // 
@@ -125,6 +209,8 @@
             pnlFileMenu.ResumeLayout(false);
             pnlFileMenu.PerformLayout();
             pnlMenu.ResumeLayout(false);
+            gbxPlayer.ResumeLayout(false);
+            gbxPlayer.PerformLayout();
             pnlText.ResumeLayout(false);
             pnlText.PerformLayout();
             ResumeLayout(false);
@@ -140,5 +226,13 @@
         private Panel pnlText;
         private TextBox txtLog;
         private OpenFileDialog openSaveFileDialog;
+        private GroupBox gbxPlayer;
+        private TextBox txtPlayer_y;
+        private TextBox txtPlayer_x;
+        private Label lblplayer_y;
+        private Label lblplayer_z;
+        private Label lblplayer_x;
+        private TextBox txtPlayer_z;
+        private Button btnSetPlayer;
     }
 }
