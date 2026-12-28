@@ -8,32 +8,29 @@
     "net10.0-windows": []
   },
   "packageFolders": {
-    "C:\\Users\\jean.bulinckx\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\jeanb\\.nuget\\packages\\": {},
+    "E:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\jean.bulinckx\\Desktop\\CRAFT\\CRAFT\\CRAFT\\CRAFT.csproj",
+      "projectUniqueName": "E:\\CRAFT\\CRAFT\\CRAFT.csproj",
       "projectName": "CRAFT",
-      "projectPath": "C:\\Users\\jean.bulinckx\\Desktop\\CRAFT\\CRAFT\\CRAFT\\CRAFT.csproj",
-      "packagesPath": "C:\\Users\\jean.bulinckx\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\jean.bulinckx\\Desktop\\CRAFT\\CRAFT\\CRAFT\\obj\\",
+      "projectPath": "E:\\CRAFT\\CRAFT\\CRAFT.csproj",
+      "packagesPath": "C:\\Users\\jeanb\\.nuget\\packages\\",
+      "outputPath": "E:\\CRAFT\\CRAFT\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        "E:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\jean.bulinckx\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "C:\\Users\\jeanb\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "E:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config"
       ],
       "originalTargetFrameworks": [
         "net10.0-windows"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "\\\\mga-tc008\\Nuget\\Tecnologia": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -78,7 +75,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "E:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

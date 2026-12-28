@@ -35,8 +35,15 @@ namespace CRAFT
         {
             String folder = SetDefaultSaveFolder(fileName);
 
-            if (!ZipExtractor.isXmlFile(fileName))
-                fileName = ZipExtractor.ExtractZipFile(fileName);
+            try
+            {
+                if (!ZipExtractor.isXmlFile(fileName))
+                    fileName = ZipExtractor.ExtractZipFile(fileName);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Fail to open de .ZIP file:{fileName}. Error:{ex.Message}");
+            }
 
             LoadFile(fileName);
 
@@ -62,9 +69,9 @@ namespace CRAFT
             FileStream fileStream = new FileStream(fileName, FileMode.Open, FileAccess.Read, FileShare.None);
 
             Task<String> task = Task<String>.Run(async () => await ReplaceInStream(fileStream));
-            String xmlText = task.Result;
-
-            this.LoadedSaveGame = new Savegame(xmlText);
+            String json = task.Result;
+            ;
+            this.LoadedSaveGame = new Savegame(Path.GetFileNameWithoutExtension(fileName), json);
         }
 
         private async Task<string> ReplaceInStream(Stream sourceStream)
@@ -89,8 +96,8 @@ namespace CRAFT
             else
             {
                 String json = this.LoadedSaveGame.Zes();
-                String path = this.IniFile.SavesFolder + "_HACKED.JSON";
-                File.WriteAllText(path, json);
+                String path = Path.Combine(this.IniFile.SavesFolder, this.LoadedSaveGame.OriginalfileName + "HACKED.json");
+                File.WriteAllText(path, json, UTF7Encoding.ASCII);
             }
         }
     }
